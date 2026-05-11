@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Winters | Teacher Portfolio</title>
+  <style>
+    :root {
+      --teal: #0F7173;
+      --gold: #C9A84C;
+      --off-white: #F7F9F9;
+      --ink: #1C1C1C;
+      --soft-teal: #d7ecec;
+      --card: #ffffff;
+      --shadow: 0 12px 30px rgba(15, 113, 115, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--off-white);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(6px);
+      opacity: 0.35;
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.35) 0%, rgba(201, 168, 76, 0) 70%);
+      top: -120px;
+      right: -90px;
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(15, 113, 115, 0.25) 0%, rgba(15, 113, 115, 0) 70%);
+      bottom: -170px;
+      left: -120px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 249, 249, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 113, 115, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.28rem;
+      color: var(--teal);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(15, 113, 115, 0.25);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--teal);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.3rem 0.25rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--teal);
+      border-color: var(--gold);
+    }
+
+    section {
+      padding: 5.2rem 0 0;
+    }
+
+    .hero {
+      min-height: 76vh;
+      display: grid;
+      align-items: center;
+      padding-top: 3.6rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 0.82rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+      color: var(--ink);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: var(--teal);
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      font-size: 1.06rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #0b5c5d);
+      color: #fff;
+      box-shadow: 0 10px 18px rgba(15, 113, 115, 0.22);
+    }
+
+    .btn-secondary {
+      border-color: rgba(15, 113, 115, 0.35);
+      color: var(--teal);
+      background: #fff;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 113, 115, 0.2);
+    }
+
+    .hero-art {
+      background: linear-gradient(150deg, rgba(15, 113, 115, 0.12), rgba(201, 168, 76, 0.17));
+      border-radius: 28px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art-inner {
+      min-height: 280px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 249, 249, 0.85)),
+        repeating-linear-gradient(45deg, rgba(15, 113, 115, 0.09) 0 10px, rgba(15, 113, 115, 0) 10px 20px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem 1.2rem;
+      border: 1px solid rgba(15, 113, 115, 0.12);
+    }
+
+    .hero-art-inner h3 {
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+      font-size: 1.4rem;
+    }
+
+    .hero-art-inner p {
+      max-width: 28ch;
+      margin: 0 auto;
+      font-size: 0.97rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-header h2 {
+      color: var(--teal);
+      font-size: clamp(1.6rem, 3.1vw, 2.2rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: #375052;
+      max-width: 75ch;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 113, 115, 0.11);
+      padding: 1.45rem;
+    }
+
+    .about-text {
+      font-size: 1.03rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--gold), rgba(15, 113, 115, 0.5));
+    }
+
+    .timeline-item {
+      margin-left: 2.2rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.6rem;
+      top: 0.65rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px rgba(15, 113, 115, 0.16);
+    }
+
+    .role-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-title {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 1.03rem;
+    }
+
+    .role-date {
+      color: #4e6162;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .education-grid,
+    .skills-grid,
+    .projects-grid,
+    .achievements-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .education-grid {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .education-card h3 {
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+      font-size: 1.08rem;
+    }
+
+    .education-card .year {
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      display: inline-block;
+    }
+
+    .skills-wrap {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .skills-group h3 {
+      color: var(--teal);
+      margin-bottom: 0.55rem;
+      font-size: 1.06rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--soft-teal);
+      color: #0a4f51;
+      border: 1px solid rgba(15, 113, 115, 0.2);
+      border-radius: 999px;
+      padding: 0.45rem 0.78rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .project-card h3 {
+      color: var(--teal);
+      font-size: 1.15rem;
+    }
+
+    .project-link {
+      margin-top: auto;
+      color: #0a5254;
+      font-weight: 700;
+    }
+
+    .achievements-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .achievement {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      font-weight: 600;
+    }
+
+    .achievement-icon {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .contact-list strong {
+      color: var(--teal);
+      font-weight: 700;
+      margin-right: 0.3rem;
+    }
+
+    .contact-action {
+      justify-self: end;
+    }
+
+    .mail-btn {
+      background: linear-gradient(135deg, var(--teal), #0f6768);
+      color: #fff;
+      border: 2px solid var(--gold);
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mail-btn:hover,
+    .mail-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 113, 115, 0.24);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3.2rem 0 2rem;
+      color: #3e585a;
+      font-weight: 600;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-action {
+        justify-self: start;
+      }
+
+      .hero-art {
+        max-width: 620px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(247, 249, 249, 0.98);
+        border-bottom: 1px solid rgba(15, 113, 115, 0.2);
+        padding: 0.6rem 1rem 1rem;
+        display: none;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.55rem 0.35rem;
+      }
+
+      .timeline::before {
+        left: 8px;
+      }
+
+      .timeline-item {
+        margin-left: 1.95rem;
+      }
+
+      .timeline-item::before {
+        left: -1.38rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding-top: 4.5rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 2.4rem;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn,
+      .mail-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">John Winters</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="fade-in">
+          <div class="eyebrow">International Educator Portfolio</div>
+          <h1>John Winters</h1>
+          <h2>International Educator | Computer Science | Curriculum Design</h2>
+          <p>Eight years teaching across Thailand. Now bringing technology, creativity and structure back to the international classroom.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get in Touch</a>
+            <a class="btn btn-secondary" href="#experience">View Experience</a>
+          </div>
+        </div>
+        <div class="hero-art fade-in">
+          <div class="hero-art-inner">
+            <div>
+              <h3>Teaching with Purpose</h3>
+              <p>Technology-forward learning design, strong safeguarding practice, and student-centred creativity in multicultural classrooms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>About</h2>
+        </div>
+        <div class="card about-text fade-in">
+          Irish educator with 8 years of international teaching experience in Thailand across three schools. Holds a PGCEi from Liverpool John Moores University and completed an AI Software Development Bootcamp at Le Wagon Berlin in 2025. Taught computer science to all elementary levels, designed and managed full school curricula, served as Child Protection Officer, coached students to international competition medals, co-edited a published book, and directed school plays. Deeply comfortable in multicultural environments and passionate about bringing technology into meaningful learning experiences.
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Experience</h2>
+          <p>Professional journey across international schools and educational leadership roles in Thailand.</p>
+        </div>
+        <div class="timeline">
+          <article class="card timeline-item fade-in">
+            <div class="role-top">
+              <div class="role-title">Central International School, Bangkok — Curriculum Coordinator &amp; Computer Science Teacher</div>
+              <div class="role-date">June 2023 to June 2025</div>
+            </div>
+            <p>Designed and managed full elementary curriculum, taught computer science to all levels using Scratch, Nearpod and AI tools, built school-wide Google Drive systems, and led technology integration across the teaching team.</p>
+          </article>
+
+          <article class="card timeline-item fade-in">
+            <div class="role-top">
+              <div class="role-title">Thai Singapore International School, Bangkok — Homeroom Teacher &amp; Child Protection Officer</div>
+              <div class="role-date">June 2019 to June 2023</div>
+            </div>
+            <p>Delivered full primary curriculum across grades 3 to 5, maintained high-stakes communication with students, parents and school leadership, coordinated school-wide events, and managed safeguarding policy and documentation.</p>
+          </article>
+
+          <article class="card timeline-item fade-in">
+            <div class="role-top">
+              <div class="role-title">Anuban Watpichai School, Samut Prakan — General Science Teacher</div>
+              <div class="role-date">April 2017 to March 2018</div>
+            </div>
+            <p>Created government-standard curriculum and assessments while organising school-wide events.</p>
+          </article>
+
+          <article class="card timeline-item fade-in">
+            <div class="role-top">
+              <div class="role-title">Junior Club Bangkok — English Teacher &amp; Editor</div>
+              <div class="role-date">September 2016 to February 2017</div>
+            </div>
+            <p>Taught English across multiple Bangkok schools and co-edited the published book English Idioms for Thai People.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <article class="card education-card fade-in">
+            <h3>Le Wagon Berlin</h3>
+            <span class="year">2025</span>
+            <p>AI Software Development Bootcamp focused on Ruby, Ruby on Rails, JavaScript, Python, APIs, AI integrations, and collaborative team projects.</p>
+          </article>
+          <article class="card education-card fade-in">
+            <h3>Liverpool John Moores University</h3>
+            <span class="year">2022</span>
+            <p>PGCEi with emphasis on curriculum design, educational technology, and classroom management.</p>
+          </article>
+          <article class="card education-card fade-in">
+            <h3>Dublin Institute of Technology</h3>
+            <span class="year">2012</span>
+            <p>B.A. Hospitality Management with studies in business operations, event management, and customer experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Skills</h2>
+        </div>
+        <div class="card skills-wrap fade-in">
+          <div class="skills-group">
+            <h3>Teaching</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Curriculum Design</span>
+              <span class="skill-tag">Instructional Design</span>
+              <span class="skill-tag">Classroom Management</span>
+              <span class="skill-tag">EdTech Integration</span>
+              <span class="skill-tag">Child Protection</span>
+              <span class="skill-tag">Public Speaking</span>
+              <span class="skill-tag">Parent Communication</span>
+              <span class="skill-tag">IB PYP Framework</span>
+            </div>
+          </div>
+          <div class="skills-group">
+            <h3>Technology</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Ruby on Rails</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">APIs</span>
+              <span class="skill-tag">AI Integration</span>
+              <span class="skill-tag">Git/GitHub</span>
+              <span class="skill-tag">Scratch</span>
+              <span class="skill-tag">Nearpod</span>
+              <span class="skill-tag">MagicSchool AI</span>
+              <span class="skill-tag">Google Workspace</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card fade-in">
+            <h3>Talez</h3>
+            <p>AI-powered storybook app for children built with Ruby on Rails. Children create illustrated storybooks using AI image and text generation, with a character save system, story library, and interactive mini-game.</p>
+            <a class="project-link" href="https://github.com/Jbot478" target="_blank" rel="noopener noreferrer">github.com/Jbot478</a>
+          </article>
+          <article class="card project-card fade-in">
+            <h3>MUZIC</h3>
+            <p>Mood-based playlist generator built as a chat-driven app that creates personalised playlists from mood input through YouTube API integration.</p>
+          </article>
+          <article class="card project-card fade-in">
+            <h3>Mini-Game Website</h3>
+            <p>Six original browser-based games built in JavaScript and Ruby, including a personality quiz, a sarcastic 8 ball, and a space adventure.</p>
+            <a class="project-link" href="https://jbot478.github.io/mini-games-website" target="_blank" rel="noopener noreferrer">jbot478.github.io/mini-games-website</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Achievements</h2>
+        </div>
+        <div class="card achievements-grid fade-in">
+          <div class="achievement"><span class="achievement-icon">✦</span><span>MagicSchool AI Pioneer — early adopter and advocate for AI in K-12 education</span></div>
+          <div class="achievement"><span class="achievement-icon">✦</span><span>Coached two silver-medal teams at Rayong Thai Schools International Competition</span></div>
+          <div class="achievement"><span class="achievement-icon">✦</span><span>Co-edited published book: English Idioms for Thai People</span></div>
+          <div class="achievement"><span class="achievement-icon">✦</span><span>Directed and produced a school play</span></div>
+          <div class="achievement"><span class="achievement-icon">✦</span><span>All-Ireland badminton gold, Leinster Schools tennis silver</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-header fade-in">
+          <h2>Contact</h2>
+          <p>Based in Dublin, Ireland and open to relocation worldwide.</p>
+        </div>
+        <div class="card contact-box fade-in">
+          <div class="contact-list">
+            <div><strong>Email:</strong><a href="mailto:johnwinters91@gmail.com">johnwinters91@gmail.com</a></div>
+            <div><strong>GitHub:</strong><a href="https://github.com/Jbot478" target="_blank" rel="noopener noreferrer">github.com/Jbot478</a></div>
+            <div><strong>Location:</strong>Dublin, Ireland — open to relocation worldwide</div>
+          </div>
+          <div class="contact-action">
+            <a class="mail-btn" href="mailto:johnwinters91@gmail.com">Email John Winters</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    John Winters · <span id="year"></span>
+  </footer>
+
+  <script>
+    const toggleButton = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navAnchors = navLinks.querySelectorAll("a");
+
+    toggleButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      toggleButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navAnchors.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        toggleButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -35px 0px" }
+    );
+
+    document.querySelectorAll(".fade-in").forEach((element) => {
+      observer.observe(element);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
